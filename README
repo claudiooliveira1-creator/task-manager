@@ -1,0 +1,6 @@
+URL para acessar o swagger e fazer os testes: http://localhost:5000/swagger
+
+abra o projeto na raiz: flask_api
+Ative a venv: source venv/bin/activate;
+Rode o run.py;
+Faça os testes via swagger na url acima.
