@@ -4,3 +4,8 @@ abra o projeto na raiz: flask_api
 Ative a venv: source venv/bin/activate;
 Rode o run.py;
 Faça os testes via swagger na url acima.
+
+Para fazer o teste de autenticação com jwt precisa ter um user cadstrado e com role, depois fazer uma requisição POST com email e senha para:
+http://localhost:5000/api/v1/auth/login
+
+O retorno será um token, copie o token e va para Authorization -> Bearer Token e cole o token lá, depois é só fazer as requisições normalmente.

@@ -1,3 +1,4 @@
+import email
 from app.models.user_model import User
 from app.extensions import db
 
@@ -25,3 +26,8 @@ class UserRepository:
     def delete(user):
         db.session.delete(user)
         db.session.commit()
+
+    @staticmethod
+    def get_by_email(email):
+        return User.query.filter_by(email=email).first()
+

@@ -2,6 +2,8 @@ from flask_smorest import Blueprint
 from flask.views import MethodView
 from marshmallow import Schema, fields
 from app.services.user_service import UserService
+from flask_jwt_extended import jwt_required
+
 
 '''O flask_smorest gera a documentação do Swagger automaticamente, com base no que está em um obj BluePrint,
 por isso não é possível utilizar o tradicional app.route(...) para fazer as rotas, isso afetaria o swagger.
@@ -10,19 +12,20 @@ O mashmallow com seus métodos serializa e desserializa dados'''
 blp = Blueprint(
     "Users",
     "users",
-    url_prefix="/api/v1/users",
+    url_prefix="/api/v2/users",
     description="Operações relacionadas a usuários"
 )
 
-# Schema para Swagger
 class UserSchema(Schema):
-    id = fields.Int(dump_only=True)
     name = fields.Str(required=True)
     email = fields.Email(required=True)
+    password = fields.Str(required=True, load_only=True)
+    role = fields.Str(required=True)
 
 @blp.route("/")
 class UserList(MethodView):
 
+    @jwt_required() # type: ignore
     @blp.response(200, UserSchema(many=True))
     def get(self):
         """Lista todos os usuários"""
