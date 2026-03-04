@@ -23,3 +23,14 @@ class Config:
         "dev-secret-key"
     )
 
+class TestConfig:
+    TESTING = True
+
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    JWT_SECRET_KEY = "test-secret"
+
+    API_TITLE = "Task Manager API"
+    API_VERSION = "v1"
+    OPENAPI_VERSION = "3.0.3"

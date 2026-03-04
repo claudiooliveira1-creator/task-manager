@@ -14,5 +14,18 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+
+  api:
+    build: .
+    container_name: flask-api-task-manager
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://aluno:aluno@postgres:5432/task_manager
+      JWT_SECRET_KEY: super-secret
+    ports:
+      - "5000:5000"
+
 volumes:
   postgres_data:

@@ -10,7 +10,7 @@ from app.security.permissions import requires_role
 blp = Blueprint(
     "Tarefas",
     "tasks",
-    url_prefix="/api/v2/tasks",
+    url_prefix="/api/v3/tasks",
     description="Operações relacionadas a tarefas"
 )
 

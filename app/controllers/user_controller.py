@@ -3,6 +3,7 @@ from flask.views import MethodView
 from marshmallow import Schema, fields
 from app.services.user_service import UserService
 from flask_jwt_extended import jwt_required
+from app.security.permissions import requires_role
 
 
 '''O flask_smorest gera a documentação do Swagger automaticamente, com base no que está em um obj BluePrint,
@@ -12,7 +13,7 @@ O mashmallow com seus métodos serializa e desserializa dados'''
 blp = Blueprint(
     "Users",
     "users",
-    url_prefix="/api/v2/users",
+    url_prefix="/api/v3/users",
     description="Operações relacionadas a usuários"
 )
 
@@ -25,12 +26,14 @@ class UserSchema(Schema):
 @blp.route("/")
 class UserList(MethodView):
 
-    @jwt_required() # type: ignore
+    @jwt_required()
     @blp.response(200, UserSchema(many=True))
     def get(self):
         """Lista todos os usuários"""
         return UserService.list_users()
 
+    @jwt_required()
+    @requires_role("ADMIN") 
     @blp.arguments(UserSchema)
     @blp.response(201, UserSchema)
     def post(self, new_data):

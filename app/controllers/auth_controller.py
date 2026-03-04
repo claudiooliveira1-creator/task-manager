@@ -9,7 +9,7 @@ from app.security.password_utils import check_password
 auth_blp = Blueprint(
     "Auth",
     "auth",
-    url_prefix="/api/v2/auth",
+    url_prefix="/api/v3/auth",
     description="Autenticação"
 )
 

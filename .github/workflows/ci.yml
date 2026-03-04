@@ -1,0 +1,51 @@
+name: CI - Task Manager
+
+on:                                    # eventos que disparam o workflow
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest              # maquina virtual temporaria para rodar o workflow
+
+    services:
+      postgres:
+        image: postgres:16              # BD usado nos testes
+        env:
+          POSTGRES_DB: task_manager
+          POSTGRES_USER: aluno
+          POSTGRES_PASSWORD: aluno
+        ports:
+          - 5432:5432
+
+    steps:                              # Step1: Baixa o código para a máquina virtual
+    - name: Checkout código
+      uses: actions/checkout@v4
+
+    - name: Configurar Python           # Step2: Configura o ambiente Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Instalar dependências                     # Step3: Instala as dependências do projeto, pytest, flake8
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest
+        # pip install flake8 # analisa o código para garantir que segue as boas práticas(PEP 8), não incluí porque é opcional
+
+        # name: Rodar flake8
+        # run flake8
+
+    - name: Rodar testes                                # Step4: Rodar os testes
+      env:
+        DATABASE_URL: postgresql://aluno:aluno@localhost:5432/task_manager
+        JWT_SECRET_KEY: test-secret
+      run: |
+        pytest -v
+
+    - name: Build Docker image                        # Step5: Compila a imagem do docker para garantir que o Dockerfile está correto
+      run: |
+        docker build -t task-manager-api .
